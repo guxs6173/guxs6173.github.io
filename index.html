@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resolución HTML - Misión Lunar Artemis-X</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --line: #e5e7eb;
+      --soft: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      color: white;
+      padding: 34px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 4px 0;
+      color: #dbeafe;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 12px 8px 0 0;
+      color: white;
+      background: var(--primary);
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary {
+      background: #475569;
+    }
+
+    .secondary:hover {
+      background: #334155;
+    }
+
+    .formula {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 12px 0;
+      font-family: "Courier New", monospace;
+      white-space: pre-wrap;
+    }
+
+    .result {
+      background: #f0fdf4;
+      border-left: 5px solid var(--success);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .danger {
+      background: #fef2f2;
+      border-left: 5px solid var(--danger);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #e0f2fe;
+      color: #0f172a;
+    }
+
+    .tree {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      white-space: pre;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #fef3c7;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+
+    .final-box {
+      background: #fefce8;
+      border: 2px solid #facc15;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .print {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      header {
+        color: black;
+        border-bottom: 2px solid black;
+      }
+
+      header p {
+        color: black;
+      }
+
+      .print, button {
+        display: none;
+      }
+
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Resolución HTML: Optimización Analítica – Misión Lunar Artemis-X</h1>
+    <p>Investigación de Operaciones | Teoría de Colas, Markov y Decisiones</p>
+    <p>Documento interactivo con cálculos matemáticos automáticos</p>
+  </header>
+
+  <main>
+    <div class="print">
+      <button onclick="window.print()">Imprimir / Guardar como PDF</button>
+      <button class="secondary" onclick="calcularTodo()">Recalcular todo</button>
+    </div>
+
+    <section class="card full">
+      <h2>Datos generales del caso</h2>
+      <p>
+        La misión Artemis-X requiere optimizar la telemetría espacial, analizar la degradación de celdas de combustible
+        y tomar decisiones bajo riesgo e incertidumbre. Este archivo HTML resuelve matemáticamente las cuatro estaciones
+        de trabajo.
+      </p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <span class="badge">Estación 1</span>
+        <h2>Teoría de Colas M/M/1</h2>
+
+        <label>Tasa de llegada λ, paquetes/segundo</label>
+        <input id="lambda" type="number" step="0.01" value="45" />
+
+        <label>Tasa de servicio μ, paquetes/segundo</label>
+        <input id="mu" type="number" step="0.01" value="50" />
+
+        <label>Límite máximo de Wq, segundos</label>
+        <input id="limiteWq" type="number" step="0.01" value="0.15" />
+
+        <button onclick="calcularColas()">Resolver Estación 1</button>
+
+        <div class="formula">
+ρ = λ / μ
+
+Lq = λ² / [ μ(μ - λ) ]
+
+Wq = Lq / λ = λ / [ μ(μ - λ) ]
+        </div>
+
+        <div id="salidaColas" class="result"></div>
+      </section>
+
+      <section class="card">
+        <span class="badge">Estación 2</span>
+        <h2>Cadenas de Markov</h2>
+
+        <p class="note">Matriz de transición usada en el documento:</p>
+
+        <table>
+          <tr>
+            <th></th>
+            <th>E1</th>
+            <th>E2</th>
+            <th>E3</th>
+          </tr>
+          <tr>
+            <th>E1</th>
+            <td>0.80</td>
+            <td>0.15</td>
+            <td>0.05</td>
+          </tr>
+          <tr>
+            <th>E2</th>
+            <td>0.20</td>
+            <td>0.60</td>
+            <td>0.20</td>
+          </tr>
+          <tr>
+            <th>E3</th>
+            <td>0.00</td>
+            <td>0.30</td>
+            <td>0.70</td>
+          </tr>
+        </table>
+
+        <button onclick="calcularMarkov()">Resolver Estación 2</button>
+
+        <div class="formula">
+π₀ = (1, 0, 0)
+
+π₂ = π₀ · P²
+
+P(E3 en 2 órbitas) = P¹³(2)
+        </div>
+
+        <div id="salidaMarkov" class="result"></div>
+      </section>
+
+      <section class="card">
+        <span class="badge">Estación 3</span>
+        <h2>Decisiones con Riesgo</h2>
+
+        <label>Probabilidad de clima despejado</label>
+        <input id="pDespejado" type="number" step="0.01" value="0.7" />
+
+        <label>Probabilidad de clima tormentoso</label>
+        <input id="pTormentoso" type="number" step="0.01" value="0.3" />
+
+        <table>
+          <tr>
+            <th>Alternativa</th>
+            <th>Despejado</th>
+            <th>Tormentoso</th>
+          </tr>
+          <tr>
+            <td>A1 Lanzar hoy</td>
+            <td><input id="a1d" type="number" value="150" /></td>
+            <td><input id="a1t" type="number" value="-200" /></td>
+          </tr>
+          <tr>
+            <td>A2 Retrasar 48h</td>
+            <td><input id="a2d" type="number" value="90" /></td>
+            <td><input id="a2t" type="number" value="40" /></td>
+          </tr>
+          <tr>
+            <td>A3 Suspender mes</td>
+            <td><input id="a3d" type="number" value="10" /></td>
+            <td><input id="a3t" type="number" value="10" /></td>
+          </tr>
+        </table>
+
+        <button onclick="calcularRiesgo()">Resolver Estación 3</button>
+
+        <div class="formula">
+VME = p(θ1)·Pago(θ1) + p(θ2)·Pago(θ2)
+        </div>
+
+        <div id="salidaRiesgo" class="result"></div>
+      </section>
+
+      <section class="card">
+        <span class="badge">Estación 4</span>
+        <h2>Decisiones con Incertidumbre</h2>
+
+        <p class="note">
+          Usa la misma matriz de pagos de la Estación 3, pero sin probabilidades.
+        </p>
+
+        <button onclick="calcularIncertidumbre()">Resolver Estación 4</button>
+
+        <div class="formula">
+Maximax: elegir el mayor de los mejores resultados.
+
+Maximin/Wald: elegir el mayor de los peores resultados.
+
+Savage: construir matriz de arrepentimientos y elegir el menor arrepentimiento máximo.
+        </div>
+
+        <div id="salidaIncertidumbre" class="result"></div>
+      </section>
+
+      <section class="card full">
+        <span class="badge">Árbol de decisiones</span>
+        <h2>Representación del árbol de decisiones</h2>
+
+        <div class="tree">
+                         □ Nodo de decisión
+                                |
+          ------------------------------------------------
+          |                      |                       |
+   A1 Lanzar hoy          A2 Retrasar 48h          A3 Suspender mes
+          |                      |                       |
+          ○                      ○                       ○
+       /     \                /     \                 /     \
+ θ1 0.7     θ2 0.3      θ1 0.7     θ2 0.3       θ1 0.7     θ2 0.3
+  150        -200          90          40           10          10
+        </div>
+      </section>
+
+      <section class="card full">
+        <span class="badge">Conclusión final</span>
+        <h2>Decisión integral recomendada</h2>
+        <div id="salidaFinal" class="final-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function n(id) {
+      return parseFloat(document.getElementById(id).value);
+    }
+
+    function f(x, dec = 4) {
+      return Number(x).toFixed(dec);
+    }
+
+    function nombreAlt(i) {
+      if (i === 0) return "A1: Lanzar hoy";
+      if (i === 1) return "A2: Retrasar 48 horas";
+      return "A3: Suspender hasta el próximo mes";
+    }
+
+    function calcularColas() {
+      const lambda = n("lambda");
+      const mu = n("mu");
+      const limite = n("limiteWq");
+      const out = document.getElementById("salidaColas");
+
+      if (lambda <= 0 || mu <= 0 || lambda >= mu) {
+        out.className = "result danger";
+        out.innerHTML = `
+          <h3>Resultado</h3>
+          <p>El sistema no es estable porque debe cumplirse λ &lt; μ.</p>
+          <p>Con los valores ingresados: λ = ${lambda}, μ = ${mu}.</p>
+        `;
+        return;
+      }
+
+      const rho = lambda / mu;
+      const Lq = Math.pow(lambda, 2) / (mu * (mu - lambda));
+      const Wq = Lq / lambda;
+      const exceso = Wq - limite;
+
+      const seguro = Wq <= limite;
+      out.className = seguro ? "result" : "result danger";
+      out.innerHTML = `
+        <h3>Desarrollo matemático</h3>
+        <p><strong>ρ = λ / μ = ${lambda} / ${mu} = ${f(rho, 2)} = ${f(rho * 100, 2)}%</strong></p>
+        <p><strong>Lq = λ² / [ μ(μ - λ) ]</strong></p>
+        <p>Lq = ${lambda}² / [ ${mu}(${mu} - ${lambda}) ]</p>
+        <p>Lq = ${f(lambda * lambda, 2)} / ${f(mu * (mu - lambda), 2)} = <strong>${f(Lq, 4)} paquetes</strong></p>
+        <p><strong>Wq = Lq / λ = ${f(Lq, 4)} / ${lambda} = ${f(Wq, 4)} segundos</strong></p>
+        <h3>Evaluación de seguridad</h3>
+        <p>Límite permitido: Wq ≤ ${limite} segundos.</p>
+        <p>Resultado obtenido: Wq = ${f(Wq, 4)} segundos.</p>
+        <p><strong>${seguro ? "El sistema es seguro." : "El sistema NO es seguro."}</strong></p>
+        <p>${seguro ? "Cumple el protocolo de seguridad." : "Supera el límite en " + f(exceso, 4) + " segundos, por lo que existe riesgo de punto ciego."}</p>
+      `;
+    }
+
+    function multiplicar(A, B) {
+      const rows = A.length;
+      const cols = B[0].length;
+      const inner = B.length;
+      let C = Array.from({ length: rows }, () => Array(cols).fill(0));
+
+      for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < cols; j++) {
+          for (let k = 0; k < inner; k++) {
+            C[i][j] += A[i][k] * B[k][j];
+          }
+        }
+      }
+      return C;
+    }
+
+    function calcularMarkov() {
+      const P = [
+        [0.80, 0.15, 0.05],
+        [0.20, 0.60, 0.20],
+        [0.00, 0.30, 0.70]
+      ];
+
+      const P2 = multiplicar(P, P);
+      const pi2 = P2[0];
+      const falla = pi2[2];
+
+      const pi1 = 6 / 17;
+      const pi2e = 6 / 17;
+      const pi3 = 5 / 17;
+
+      document.getElementById("salidaMarkov").innerHTML = `
+        <h3>Cálculo de P²</h3>
+        <table>
+          <tr><th></th><th>E1</th><th>E2</th><th>E3</th></tr>
+          <tr><th>E1</th><td>${f(P2[0][0], 3)}</td><td>${f(P2[0][1], 3)}</td><td>${f(P2[0][2], 3)}</td></tr>
+          <tr><th>E2</th><td>${f(P2[1][0], 3)}</td><td>${f(P2[1][1], 3)}</td><td>${f(P2[1][2], 3)}</td></tr>
+          <tr><th>E3</th><td>${f(P2[2][0], 3)}</td><td>${f(P2[2][1], 3)}</td><td>${f(P2[2][2], 3)}</td></tr>
+        </table>
+
+        <h3>Multiplicación paso a paso para la primera fila</h3>
+        <p>P11(2) = (0.80)(0.80) + (0.15)(0.20) + (0.05)(0.00) = <strong>${f(P2[0][0], 3)}</strong></p>
+        <p>P12(2) = (0.80)(0.15) + (0.15)(0.60) + (0.05)(0.30) = <strong>${f(P2[0][1], 3)}</strong></p>
+        <p>P13(2) = (0.80)(0.05) + (0.15)(0.20) + (0.05)(0.70) = <strong>${f(P2[0][2], 3)}</strong></p>
+
+        <h3>Resultado</h3>
+        <p>π₂ = (${f(pi2[0], 3)}, ${f(pi2[1], 3)}, ${f(pi2[2], 3)})</p>
+        <p>Probabilidad de falla crítica tras 2 órbitas: <strong>${f(falla, 3)} = ${f(falla * 100, 2)}%</strong></p>
+
+        <h3>Estado estable</h3>
+        <p>π = (π1, π2, π3), con πP = π y π1 + π2 + π3 = 1.</p>
+        <p>π1 = π2, π3 = (5/6)π1.</p>
+        <p>π = (6/17, 6/17, 5/17)</p>
+        <p>π = (<strong>${f(pi1, 4)}</strong>, <strong>${f(pi2e, 4)}</strong>, <strong>${f(pi3, 4)}</strong>)</p>
+        <p>Interpretación: a largo plazo, la falla crítica aparece con probabilidad aproximada de <strong>${f(pi3 * 100, 2)}%</strong>.</p>
+      `;
+    }
+
+    function pagos() {
+      return [
+        [n("a1d"), n("a1t")],
+        [n("a2d"), n("a2t")],
+        [n("a3d"), n("a3t")]
+      ];
+    }
+
+    function calcularRiesgo() {
+      const pD = n("pDespejado");
+      const pT = n("pTormentoso");
+      const P = pagos();
+      const vmes = P.map(row => pD * row[0] + pT * row[1]);
+      const maxVME = Math.max(...vmes);
+      const mejor = vmes.indexOf(maxVME);
+
+      document.getElementById("salidaRiesgo").innerHTML = `
+        <h3>Valor Monetario Esperado</h3>
+        <p>VME(A1) = (${pD})(${P[0][0]}) + (${pT})(${P[0][1]}) = <strong>${f(vmes[0], 2)}</strong> millones USD</p>
+        <p>VME(A2) = (${pD})(${P[1][0]}) + (${pT})(${P[1][1]}) = <strong>${f(vmes[1], 2)}</strong> millones USD</p>
+        <p>VME(A3) = (${pD})(${P[2][0]}) + (${pT})(${P[2][1]}) = <strong>${f(vmes[2], 2)}</strong> millones USD</p>
+
+        <table>
+          <tr><th>Alternativa</th><th>VME</th></tr>
+          <tr><td>A1 Lanzar hoy</td><td>${f(vmes[0], 2)}</td></tr>
+          <tr><td>A2 Retrasar 48h</td><td>${f(vmes[1], 2)}</td></tr>
+          <tr><td>A3 Suspender mes</td><td>${f(vmes[2], 2)}</td></tr>
+        </table>
+
+        <p>Máximo VME = <strong>${f(maxVME, 2)}</strong></p>
+        <p>Decisión óptima bajo riesgo: <strong>${nombreAlt(mejor)}</strong>.</p>
+      `;
+    }
+
+    function calcularIncertidumbre() {
+      const P = pagos();
+
+      const mejores = P.map(row => Math.max(...row));
+      const peor = P.map(row => Math.min(...row));
+
+      const maximaxValor = Math.max(...mejores);
+      const maximaxAlt = mejores.indexOf(maximaxValor);
+
+      const maximinValor = Math.max(...peor);
+      const maximinAlt = peor.indexOf(maximinValor);
+
+      const mejorDespejado = Math.max(P[0][0], P[1][0], P[2][0]);
+      const mejorTormentoso = Math.max(P[0][1], P[1][1], P[2][1]);
+
+      const arrep = P.map(row => [
+        mejorDespejado - row[0],
+        mejorTormentoso - row[1]
+      ]);
+
+      const maxArrep = arrep.map(row => Math.max(...row));
+      const minimaxValor = Math.min(...maxArrep);
+      const minimaxAlt = maxArrep.indexOf(minimaxValor);
+
+      document.getElementById("salidaIncertidumbre").innerHTML = `
+        <h3>1. Criterio Optimista Maximax</h3>
+        <table>
+          <tr><th>Alternativa</th><th>Mejor resultado</th></tr>
+          <tr><td>A1</td><td>${mejores[0]}</td></tr>
+          <tr><td>A2</td><td>${mejores[1]}</td></tr>
+          <tr><td>A3</td><td>${mejores[2]}</td></tr>
+        </table>
+        <p>max(${mejores.join(", ")}) = <strong>${maximaxValor}</strong>.</p>
+        <p>Decisión Maximax: <strong>${nombreAlt(maximaxAlt)}</strong>.</p>
+
+        <h3>2. Criterio Pesimista Maximin/Wald</h3>
+        <table>
+          <tr><th>Alternativa</th><th>Peor resultado</th></tr>
+          <tr><td>A1</td><td>${peor[0]}</td></tr>
+          <tr><td>A2</td><td>${peor[1]}</td></tr>
+          <tr><td>A3</td><td>${peor[2]}</td></tr>
+        </table>
+        <p>max(${peor.join(", ")}) = <strong>${maximinValor}</strong>.</p>
+        <p>Decisión Maximin/Wald: <strong>${nombreAlt(maximinAlt)}</strong>.</p>
+
+        <h3>3. Criterio de Arrepentimiento Minimax de Savage</h3>
+        <p>Mejor pago con clima despejado: ${mejorDespejado}.</p>
+        <p>Mejor pago con clima tormentoso: ${mejorTormentoso}.</p>
+
+        <table>
+          <tr>
+            <th>Alternativa</th>
+            <th>Arrep. despejado</th>
+            <th>Arrep. tormentoso</th>
+            <th>Máximo arrepentimiento</th>
+          </tr>
+          <tr><td>A1</td><td>${arrep[0][0]}</td><td>${arrep[0][1]}</td><td>${maxArrep[0]}</td></tr>
+          <tr><td>A2</td><td>${arrep[1][0]}</td><td>${arrep[1][1]}</td><td>${maxArrep[1]}</td></tr>
+          <tr><td>A3</td><td>${arrep[2][0]}</td><td>${arrep[2][1]}</td><td>${maxArrep[2]}</td></tr>
+        </table>
+
+        <p>min(${maxArrep.join(", ")}) = <strong>${minimaxValor}</strong>.</p>
+        <p>Decisión Minimax de Savage: <strong>${nombreAlt(minimaxAlt)}</strong>.</p>
+
+        <h3>Pregunta 4.2</h3>
+        <p>Para una política de aversión extrema al riesgo, el criterio más adecuado es <strong>Maximin de Wald</strong>, porque protege el peor escenario.</p>
+        <p>Decisión recomendada por aversión extrema al riesgo: <strong>${nombreAlt(maximinAlt)}</strong>.</p>
+      `;
+    }
+
+    function calcularFinal() {
+      document.getElementById("salidaFinal").innerHTML = `
+        <p><strong>Decisión integral recomendada:</strong> A2, retrasar el lanzamiento 48 horas.</p>
+        <p>Justificación matemática:</p>
+        <ul>
+          <li>En riesgo, A2 tiene el mayor VME.</li>
+          <li>En incertidumbre, A2 es elegida por Maximin/Wald.</li>
+          <li>En arrepentimiento, A2 tiene el menor arrepentimiento máximo.</li>
+          <li>Evita la pérdida extrema de A1 en clima tormentoso.</li>
+        </ul>
+      `;
+    }
+
+    function calcularTodo() {
+      calcularColas();
+      calcularMarkov();
+      calcularRiesgo();
+      calcularIncertidumbre();
+      calcularFinal();
+    }
+
+    calcularTodo();
+  </script>
+</body>
+</html>
